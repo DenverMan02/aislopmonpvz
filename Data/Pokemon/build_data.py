@@ -43,11 +43,6 @@ REF_FIELDS = {
     "item", "held_item", "known_move", "known_move_type", "location",
     "party_species", "party_type", "trade_species",
 }
-VALUE_FIELDS = {
-    "min_level", "min_happiness", "min_beauty", "min_affection", "gender",
-    "relative_physical_stats", "time_of_day", "needs_overworld_rain",
-    "turn_upside_down",
-}
 
 
 def fetch_json(url: str, refresh: bool) -> dict:
@@ -177,14 +172,15 @@ def evolution_condition(detail: dict) -> dict:
     if trigger:
         result["trigger"] = trigger.get("name")
 
-    for key in REF_FIELDS:
-        value = detail.get(key)
-        if isinstance(value, dict) and value.get("name"):
-            result[key] = value["name"]
-
-    for key in VALUE_FIELDS:
-        value = detail.get(key)
-        if value is not None:
+    for key, value in detail.items():
+        if key in ("trigger",):
+            continue
+        if key in REF_FIELDS:
+            if isinstance(value, dict) and value.get("name"):
+                result[key] = value["name"]
+        elif value is not None:
+            # Preserve scalar evolution requirements, including fields added by
+            # future PokéAPI versions, instead of silently dropping them.
             result[key] = value
 
     return result
