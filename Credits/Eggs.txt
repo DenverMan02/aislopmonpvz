@@ -1,0 +1,9 @@
+Eggs Plus for Essentials by jondarthur
+
+Credits: Jon D Arthur
+
+[DONE!] Custom Egg sprites for all species up to gen 8 for Essentials by LMicolash
+
+Reborn & Rejuvenation Developer Teams - The graphics themselves
+Appletun's Apples - Updating the egg sprites to work for V19
+LMicolash - The icon sprites
