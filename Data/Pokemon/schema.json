@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/pokemon-vs-the-universe/pokemon.schema.json",
+  "$id": "https://github.com/DenverMan02/aislopmonpvz/blob/main/Data/Pokemon/schema.json",
   "title": "Pokémon database",
   "description": "Canonical Pokémon species and battle-relevant form records.",
   "type": "object",
