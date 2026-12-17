@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/pokemon-vs-the-universe/pokemon.schema.json",
+  "title": "Pokémon database",
+  "description": "Canonical Pokémon species and battle-relevant form records.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source",
+    "pokemon"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "name",
+        "api",
+        "learnset_policy"
+      ],
+      "properties": {
+        "name": {
+          "const": "PokéAPI"
+        },
+        "api": {
+          "const": "https://pokeapi.co/api/v2/"
+        },
+        "learnset_policy": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "pokemon": {
+      "type": "object",
+      "description": "Records keyed by stable Pokémon/form slug.",
+      "additionalProperties": {
+        "$ref": "#/$defs/pokemon"
+      }
+    }
+  },
+  "$defs": {
+    "pokemon": {
+      "type": "object",
+      "required": [
+        "id",
+        "species_id",
+        "national_dex",
+        "name",
+        "generation",
+        "is_default",
+        "types",
+        "base_stats",
+        "abilities",
+        "evolves_from",
+        "evolutions",
+        "learnset",
+        "sprites"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "species_id": {
+          "type": "string"
+        },
+        "national_dex": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "is_default": {
+          "type": "boolean"
+        },
+        "form_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "types": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "base_stats": {
+          "type": "object",
+          "required": [
+            "hp",
+            "attack",
+            "defense",
+            "special_attack",
+            "special_defense",
+            "speed"
+          ],
+          "properties": {
+            "hp": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "attack": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "defense": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "special_attack": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "special_defense": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "speed": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "abilities": {
+          "type": "object",
+          "required": [
+            "normal",
+            "hidden"
+          ],
+          "properties": {
+            "normal": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "hidden": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "evolves_from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evolutions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "to",
+              "conditions"
+            ],
+            "properties": {
+              "to": {
+                "type": "string"
+              },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "learnset": {
+          "type": "object",
+          "required": [
+            "source_version_group",
+            "level_up",
+            "tms"
+          ],
+          "properties": {
+            "source_version_group": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "level_up": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "level",
+                  "move"
+                ],
+                "properties": {
+                  "level": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "move": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "tms": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "sprites": {
+          "type": "object",
+          "required": [
+            "normal",
+            "shiny"
+          ],
+          "properties": {
+            "normal": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "shiny": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
