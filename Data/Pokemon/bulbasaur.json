@@ -1,0 +1,123 @@
+{
+  "id": "bulbasaur",
+  "dex_number": 1,
+  "name": "Bulbasaur",
+  "generation": 1,
+  "types": [
+    "grass",
+    "poison"
+  ],
+  "base_stats": {
+    "hp": 45,
+    "attack": 49,
+    "defense": 49,
+    "special_attack": 65,
+    "special_defense": 65,
+    "speed": 45
+  },
+  "abilities": {
+    "normal": [
+      "overgrow"
+    ],
+    "hidden": "chlorophyll"
+  },
+  "evolutions": [
+    {
+      "species": "ivysaur",
+      "method": "level_up",
+      "level": 16
+    }
+  ],
+  "learnset": {
+    "source_game": "legends_z_a",
+    "level_up": [
+      {
+        "level": 1,
+        "move": "growl"
+      },
+      {
+        "level": 1,
+        "move": "tackle"
+      },
+      {
+        "level": 3,
+        "move": "vine_whip"
+      },
+      {
+        "level": 6,
+        "move": "growth"
+      },
+      {
+        "level": 9,
+        "move": "leech_seed"
+      },
+      {
+        "level": 12,
+        "move": "razor_leaf"
+      },
+      {
+        "level": 15,
+        "move": "poison_powder"
+      },
+      {
+        "level": 15,
+        "move": "sleep_powder"
+      },
+      {
+        "level": 25,
+        "move": "take_down"
+      },
+      {
+        "level": 30,
+        "move": "magical_leaf"
+      },
+      {
+        "level": 35,
+        "move": "synthesis"
+      },
+      {
+        "level": 40,
+        "move": "amnesia"
+      },
+      {
+        "level": 42,
+        "move": "sludge_wave"
+      },
+      {
+        "level": 45,
+        "move": "double_edge"
+      },
+      {
+        "level": 55,
+        "move": "solar_beam"
+      }
+    ],
+    "tms": [
+      "toxic",
+      "light_screen",
+      "protect",
+      "energy_ball",
+      "swords_dance",
+      "body_slam",
+      "endure",
+      "bullet_seed",
+      "giga_drain",
+      "safeguard",
+      "sludge_bomb",
+      "double_edge",
+      "solar_beam",
+      "substitute",
+      "work_up",
+      "facade",
+      "acid_spray",
+      "trailblaze",
+      "false_swipe",
+      "seed_bomb",
+      "petal_dance"
+    ]
+  },
+  "sprites": {
+    "normal": "res://Assets/Pokemon/Normal/BULBASAUR.png",
+    "shiny": "res://Assets/Pokemon/Shiny/BULBASAUR.png"
+  }
+}
